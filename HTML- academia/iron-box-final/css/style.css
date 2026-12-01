@@ -1,18 +1,24 @@
 /* =====================================================
    IRON BOX - style.css
-   Aula 6: variáveis, seletores, box model, textos, tabela
-   Aula 7: pseudo-classes, Flexbox e Grid
-   Aula 8: navbar, .ativo, dropdown, sticky, hambúrguer
+
    ===================================================== */
 
-/* ===== VARIÁVEIS (Aula 6) ===== */
+/* Os tamanhos de fonte usam rem para manter a acessibilidade
+   e respeitar o tamanho de fonte configurado pelo usuário. */
+
+svg {
+    max-width: 100%;
+    height: auto;
+}
 :root {
   --cor-fundo: #0a0a0a;
   --cor-card: #141414;
   --cor-texto: #f5f5f5;
   --cor-texto-suave: #a0a0a0;
-  --cor-primaria: #3b82f6;   /* azul para textos e destaques */
-  --cor-botao: #1d4ed8;      /* azul mais escuro para fundos de botão */
+  --cor-primaria: #3b82f6;
+  /* azul para textos e destaques */
+  --cor-botao: #1d4ed8;
+  /* azul mais escuro para fundos de botão */
   --cor-botao-hover: #1e3a8a;
   --cor-foco: #93c5fd;
   --raio: 10px;
@@ -29,16 +35,28 @@ body {
   line-height: 1.6;
 }
 
-h1, h2, h3 {
+h1,
+h2,
+h3 {
   font-family: 'Bebas Neue', Arial, sans-serif;
   font-weight: 400;
   letter-spacing: 1px;
   line-height: 1.1;
 }
 
-h1 { font-size: 4rem; }
-h2 { font-size: 2.5rem; margin-bottom: 1.5rem; }
-h3 { font-size: 1.6rem; margin-bottom: 0.5rem; }
+h1 {
+  font-size: 4rem;
+}
+
+h2 {
+  font-size: 2.5rem;
+  margin-bottom: 1.5rem;
+}
+
+h3 {
+  font-size: 1.6rem;
+  margin-bottom: 0.5rem;
+}
 
 main {
   max-width: 1000px;
@@ -51,7 +69,10 @@ section {
   padding: 4rem 0 2rem;
 }
 
-img, video, iframe, canvas {
+img,
+video,
+iframe,
+canvas {
   max-width: 100%;
 }
 
@@ -88,7 +109,8 @@ button:focus-visible {
 .topo {
   position: sticky;
   top: 0;
-  z-index: 100;               /* z-index no elemento que cria o contexto de empilhamento */
+  z-index: 100;
+  /* z-index no elemento que cria o contexto de empilhamento */
   background-color: var(--cor-fundo);
   border-bottom: 2px solid var(--cor-primaria);
 }
@@ -143,13 +165,15 @@ button:focus-visible {
 
 /* ===== DROPDOWN (Aula 8) ===== */
 .tem-dropdown {
-  position: relative;          /* o dropdown se posiciona em relação a este item */
+  position: relative;
+  /* o dropdown se posiciona em relação a este item */
 }
 
 .dropdown {
   display: none;
   position: absolute;
-  top: 100%;                   /* encostado no item pai: sem "buraco" de hover */
+  top: 100%;
+  /* encostado no item pai: sem "buraco" de hover */
   left: 0;
   z-index: 1;
   min-width: 160px;
@@ -163,8 +187,13 @@ button:focus-visible {
   padding: 0.6rem 1rem;
 }
 
-.dropdown li:first-child a { padding-top: 0.8rem; }
-.dropdown li:last-child a  { padding-bottom: 0.8rem; }
+.dropdown li:first-child a {
+  padding-top: 0.8rem;
+}
+
+.dropdown li:last-child a {
+  padding-bottom: 0.8rem;
+}
 
 .tem-dropdown:hover .dropdown {
   display: block;
@@ -172,7 +201,8 @@ button:focus-visible {
 
 /* ===== MENU HAMBÚRGUER: só a estrutura visual (Aula 8) ===== */
 .menu-hamburguer {
-  display: none;               /* aparece só em telas estreitas */
+  display: none;
+  /* aparece só em telas estreitas */
   flex-direction: column;
   gap: 5px;
   background: none;
@@ -217,11 +247,20 @@ button:focus-visible {
   align-items: center;
 }
 
-.sobre-texto { grid-area: texto; }
-.sobre-selo  { grid-area: selo; text-align: center; }
-.sobre-foto  { grid-area: foto; }
+.sobre-texto {
+  grid-area: texto;
+}
 
-.sobre-texto > p {
+.sobre-selo {
+  grid-area: selo;
+  text-align: center;
+}
+
+.sobre-foto {
+  grid-area: foto;
+}
+
+.sobre-texto>p {
   color: var(--cor-texto-suave);
   margin-bottom: 1rem;
 }
@@ -231,7 +270,7 @@ button:focus-visible {
   padding-left: 1.25rem;
 }
 
-.diferenciais li + li {
+.diferenciais li+li {
   margin-top: 0.4rem;
 }
 
@@ -283,7 +322,8 @@ figcaption {
 }
 
 .unidade-card:hover {
-  transform: translateY(-4px);   /* transform não dispara reflow */
+  transform: translateY(-4px);
+  /* transform não dispara reflow */
 }
 
 .unidade-card p {
@@ -419,22 +459,73 @@ figcaption {
   border-top: 2px solid var(--cor-primaria);
 }
 
-.rodape a:link    { color: var(--cor-primaria); text-decoration: none; }
-.rodape a:visited { color: #a78bfa; }
-.rodape a:hover   { text-decoration: underline; }
-.rodape a:active  { color: var(--cor-foco); }
-
-/* ===== RESPONSIVO ===== */
-@media (max-width: 900px) {
-  .menu-hamburguer { display: flex; }
-  .menu { display: none; }
+.rodape a:link {
+  color: var(--cor-primaria);
+  text-decoration: none;
 }
 
-@media (max-width: 640px) {
-  h1 { font-size: 2.8rem; }
-  h2 { font-size: 2rem; }
+.rodape a:visited {
+  color: #a78bfa;
+}
 
-  .hero { padding: 4rem 1rem; }
+.rodape a:hover {
+  text-decoration: underline;
+}
+
+.rodape a:active {
+  color: var(--cor-foco);
+}
+
+/* ===== RESPONSIVO ===== */
+
+@media (max-width: 900px) {
+  .navbar {
+    flex-wrap: wrap;
+  }
+
+  .menu-hamburguer {
+    display: flex;
+  }
+
+  .menu {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1rem 0;
+  }
+
+  .menu.menu-aberto {
+    display: flex;
+  }
+
+  .menu a {
+    padding: 0.8rem;
+  }
+
+  .tem-dropdown:hover .dropdown {
+    display: block;
+  }
+}
+
+
+.menu {
+  display: none;
+}
+
+
+@media (max-width: 640px) {
+  h1 {
+    font-size: 2.8rem;
+  }
+
+  h2 {
+    font-size: 2rem;
+  }
+
+  .hero {
+    padding: 4rem 1rem;
+  }
 
   .sobre-grid {
     grid-template-columns: 1fr;
@@ -442,5 +533,109 @@ figcaption {
       "selo"
       "texto"
       "foto";
+  }
+}
+
+/* =====================================================
+   DADOS DAS UNIDADES (JavaScript)
+   ===================================================== */
+
+.dados-unidades {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.dados-unidades>p {
+  color: var(--cor-texto-suave);
+  margin: 1rem 0;
+}
+
+.dados-unidades label {
+  display: block;
+  margin: 1rem 0 0.5rem;
+}
+
+.dados-unidades input {
+  display: block;
+  width: 100%;
+  max-width: 400px;
+  padding: 0.85rem;
+  margin-bottom: 1.5rem;
+  background-color: var(--cor-card);
+  color: var(--cor-texto);
+  border: 1px solid var(--cor-primaria);
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+.dados-unidades button {
+  cursor: pointer;
+  padding: 0.8rem 1.2rem;
+  background-color: var(--cor-botao);
+  color: var(--cor-texto);
+  border: none;
+  border-radius: 6px;
+  transition: background-color var(--transicao),
+    transform var(--transicao);
+}
+
+.dados-unidades button:hover {
+  background-color: var(--cor-botao-hover);
+  transform: translateY(-2px);
+}
+
+#lista-unidades {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1.25rem;
+  list-style: none;
+  margin-top: 2rem;
+}
+
+.card-unidade {
+  background-color: var(--cor-card);
+  padding: 1.5rem;
+  border: 1px solid #262626;
+  border-top: 4px solid var(--cor-primaria);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  transition: transform var(--transicao);
+}
+
+.card-unidade:hover {
+  transform: translateY(-4px);
+}
+
+.card-unidade h3 {
+  color: var(--cor-primaria);
+  margin-bottom: 1rem;
+}
+
+.card-unidade p {
+  color: var(--cor-texto-suave);
+  margin: 0.7rem 0;
+}
+
+.card-unidade .botao-unidade {
+  margin-top: 1rem;
+}
+
+#resumo-unidades {
+  margin-top: 2rem;
+  padding: 1rem;
+  background-color: var(--cor-card);
+  border-left: 4px solid var(--cor-primaria);
+  color: var(--cor-texto);
+  border-radius: 5px;
+}
+
+@media (max-width: 640px) {
+  .dados-unidades {
+    width: 100%;
+  }
+
+  #lista-unidades {
+    grid-template-columns: 1fr;
   }
 }
