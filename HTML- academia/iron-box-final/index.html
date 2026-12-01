@@ -1,11 +1,12 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Iron Box | Academia</title>
 
-  
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
@@ -14,6 +15,7 @@
   <link rel="stylesheet" href="css/reset.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
 
 
@@ -38,6 +40,7 @@
         <li><a href="#localizacao">Localização</a></li>
       </ul>
 
+
       <button class="menu-hamburguer" type="button" aria-label="Abrir menu" aria-expanded="false">
         <span class="barra"></span>
         <span class="barra"></span>
@@ -49,14 +52,14 @@
 
   <main>
 
-    
+
     <section id="inicio" class="hero">
-      <h1>Forje seu <span>limite</span></h1>
+      <h1>Iron Box: Forje seu <span>limite</span></h1>
       <p>Treino pesado. Estrutura completa. Resultado real.</p>
       <a href="#matricula" class="botao">Matricule-se agora</a>
     </section>
 
-    <!-- SOBRE -->
+
     <section id="sobre" class="sobre">
       <h2>Sobre a Iron Box</h2>
 
@@ -75,7 +78,7 @@
           </ul>
         </div>
 
-      
+
         <figure class="sobre-selo">
           <svg viewBox="0 0 160 160" width="160" height="160" role="img" aria-labelledby="titulo-selo">
             <title id="titulo-selo">Selo: mais de 10 anos de treino pesado</title>
@@ -88,13 +91,14 @@
         </figure>
 
         <figure class="sobre-foto">
-          <img src="assets/images/Logo fitness Iron Box azul (1).png" alt="Espaço de treino da Iron Box (imagem ilustrativa)">
+          <img src="assets/images/Logo fitness Iron Box azul (1).png"
+            alt="Espaço de treino da Iron Box (imagem ilustrativa)">
           <figcaption>Espaço de treino da Iron Box.</figcaption>
         </figure>
       </div>
     </section>
 
-   
+
     <section id="unidades" class="unidades">
       <h2>Nossas unidades</h2>
 
@@ -118,17 +122,41 @@
         </article>
       </div>
 
-     
+
       <figure class="grafico">
         <canvas id="grafico-alunos" width="360" height="200" role="img"
-                aria-label="Gráfico de alunos ativos por unidade: Centro, Zona Sul e Litoral">
+          aria-label="Gráfico de alunos ativos por unidade: Centro, Zona Sul e Litoral">
           <p>Alunos ativos: Centro 320, Zona Sul 270, Litoral 190.</p>
         </canvas>
         <figcaption>Alunos ativos por unidade.</figcaption>
       </figure>
     </section>
 
-   
+
+    <!-- SEÇÃO DE DADOS DAS UNIDADES -->
+    <section id="dados-unidades" class="dados-unidades">
+      <h2>Conheça nossas unidades</h2>
+
+      <p>Pesquise e consulte informações das unidades da Iron Box.</p>
+
+      <label for="busca-unidade">Pesquisar unidade:</label>
+      <input type="search" id="busca-unidade" placeholder="Digite o nome da unidade...">
+
+      <button type="button" id="botao-detalhes" aria-expanded="false" aria-controls="painel-detalhes">
+        Mostrar detalhes
+      </button>
+
+      <div id="painel-detalhes" hidden>
+        <p>Confira as informações das unidades da academia.</p>
+      </div>
+
+      <ul id="lista-unidades" aria-label="Lista de unidades"></ul>
+
+      <p id="resumo-unidades" aria-live="polite">
+        Carregando informações...
+      </p>
+    </section>
+
     <section id="horarios" class="horarios">
       <h2>Horários das aulas</h2>
 
@@ -142,18 +170,36 @@
           </tr>
         </thead>
         <tbody>
-          <tr><td>Funcional</td><td>Seg, Qua e Sex</td><td>18h30</td></tr>
-          <tr><td>Fight</td><td>Ter e Qui</td><td>19h</td></tr>
-          <tr><td>Treino de força</td><td>Seg a Sex</td><td>7h</td></tr>
-          <tr><td>Aulão de sábado</td><td>Sáb</td><td>9h</td></tr>
+          <tr>
+            <td>Funcional</td>
+            <td>Seg, Qua e Sex</td>
+            <td>18h30</td>
+          </tr>
+          <tr>
+            <td>Fight</td>
+            <td>Ter e Qui</td>
+            <td>19h</td>
+          </tr>
+          <tr>
+            <td>Treino de força</td>
+            <td>Seg a Sex</td>
+            <td>7h</td>
+          </tr>
+          <tr>
+            <td>Aulão de sábado</td>
+            <td>Sáb</td>
+            <td>9h</td>
+          </tr>
         </tbody>
       </table>
     </section>
 
-   
+
     <section id="video" class="video">
       <h2>Conheça a Iron Box</h2>
 
+      <!-- preload="metadata" carrega apenas informações iniciais do vídeo,
+     evitando baixar todo o arquivo antes de o usuário reproduzi-lo. -->
       <video controls width="720" poster="assets/images/poster.png" preload="metadata">
         <source src="assets/video/apresentacao.mp4" type="video/mp4">
         <source src="assets/video/apresentacao.webm" type="video/webm">
@@ -165,7 +211,7 @@
       </video>
     </section>
 
-   
+
     <section id="matricula" class="matricula">
       <h2>Matricule-se</h2>
 
@@ -183,11 +229,8 @@
           <input type="email" id="email" name="email" required>
 
           <label for="telefone">Telefone</label>
-          <input type="tel" id="telefone" name="telefone"
-                 placeholder="(00) 00000-0000"
-                 pattern="\(\d{2}\) \d{5}-\d{4}"
-                 title="Use o formato (00) 00000-0000"
-                 required>
+          <input type="tel" id="telefone" name="telefone" placeholder="(00) 00000-0000" pattern="\(\d{2}\) \d{5}-\d{4}"
+            title="Use o formato (00) 00000-0000" required>
         </fieldset>
 
         <fieldset>
@@ -228,21 +271,20 @@
       </form>
     </section>
 
-    
+
     <section id="localizacao" class="localizacao">
       <h2>Onde estamos</h2>
 
       <iframe
         src="https://www.openstreetmap.org/export/embed.html?bbox=-34.88%2C-7.15%2C-34.85%2C-7.10&amp;layer=mapnik"
-        width="720" height="380" loading="lazy"
-        sandbox="allow-scripts allow-same-origin"
+        width="720" height="380" loading="lazy" sandbox="allow-scripts allow-same-origin"
         title="Mapa de localização da Iron Box">
       </iframe>
     </section>
 
   </main>
 
-  
+
   <footer class="rodape">
     <p>&copy; 2026 Iron Box. Todos os direitos reservados.</p>
     <p>
@@ -251,6 +293,7 @@
     </p>
   </footer>
 
-  <script src="js/main.js"></script>
+  <script src="js/main.js" defer></script>
 </body>
+
 </html>
